@@ -1,0 +1,655 @@
+@media (max-width: 900px) {
+    .order-direction-group {
+        flex-direction: column;
+        gap: 0.7rem;
+        align-items: center;
+    }
+}
+@media (max-width: 576px) {
+    .order-direction-group {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: center;
+    }
+}
+/* ===================================
+   ORDER DIRECTION BUTTONS (Ascending/Descending)
+   ================================== */
+.order-direction-group {
+    display: flex;
+    justify-content: center;
+    gap: 1.2rem;
+    margin: 1.2rem 0 0.5rem 0;
+}
+.btn-order-direction {
+    background: var(--color-blue);
+    color: var(--color-white);
+    border: 2.5px solid var(--color-blue);
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.6rem 2.2rem;
+    min-width: 140px;
+    box-shadow: 0 4px 15px rgba(0, 24, 164, 0.10);
+    transition: background 0.2s, color 0.2s, border 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    outline: none;
+}
+.btn-order-direction:hover,
+.btn-order-direction:focus {
+    background: var(--color-mint);
+    color: var(--color-blue);
+    border: 2.5px solid var(--color-mint);
+    box-shadow: 0 6px 20px rgba(204, 255, 226, 0.18);
+}
+.btn-order-direction.selected,
+.btn-order-direction:active {
+    background: var(--color-pink);
+    color: var(--color-white);
+    border: 2.5px solid var(--color-pink);
+    box-shadow: 0 6px 20px rgba(255, 101, 137, 0.18);
+}
+/* === SORT BY BUTTONS (Figma Tag States) === */
+/* Cooking Time & Price per Serving: Mint theme */
+.filter-option[data-sort="cooking-time"],
+.filter-option[data-sort="price"] {
+    background: var(--color-mint);
+    color: var(--color-blue);
+    border: 2.5px solid var(--color-mint);
+    box-shadow: 0 4px 16px 0 rgba(0,24,164,0.08);
+    font-weight: 600;
+}
+.filter-option[data-sort="cooking-time"]:hover,
+.filter-option[data-sort="price"]:hover {
+    background: var(--color-mint);
+    color: var(--color-blue);
+    border: 2.5px solid var(--color-blue);
+    box-shadow: 0 6px 24px 0 rgba(0,24,164,0.12);
+}
+.filter-option[data-sort="cooking-time"].selected,
+.filter-option[data-sort="price"].selected {
+    background: var(--color-blue);
+    color: var(--color-white);
+    border: 2.5px solid var(--color-blue);
+    box-shadow: 0 6px 24px 0 rgba(0,24,164,0.18);
+}
+
+/* Popularity & Number of Ingredients: Pink theme (Figma spec) */
+.filter-option[data-sort="popularity"],
+.filter-option[data-sort="ingredients-count"] {
+    background: var(--color-light-pink);
+    color: var(--color-blue);
+    border: 2.5px solid transparent;
+    box-shadow: 0 4px 16px 0 rgba(255,101,137,0.08);
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s, border 0.2s;
+}
+.filter-option[data-sort="popularity"]:hover,
+.filter-option[data-sort="ingredients-count"]:hover {
+    background: var(--color-pink);
+    color: var(--color-white);
+    border: 2.5px solid var(--color-blue);
+    box-shadow: 0 6px 24px 0 rgba(255,101,137,0.12);
+}
+.filter-option[data-sort="popularity"].selected,
+.filter-option[data-sort="ingredients-count"].selected {
+    background: var(--color-pink);
+    color: var(--color-white);
+    border: 2.5px solid var(--color-blue);
+    box-shadow: 0 6px 24px 0 rgba(255,101,137,0.18);
+}
+/* ===================================
+   THEME COLORS (Figma Spec)
+   ================================== */
+:root {
+    --color-blue: #0018A4;
+    --color-pink: #FF6589;
+    --color-light-pink: #FFECEA;
+    --color-white: #FFFFFF;
+    --color-mint: #CCFFE2;
+}
+/* ===================================
+   RECIPE LIBRARY CSS - WEEK 5
+   Designed to match Figma design closely
+   ================================== */
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--color-blue);
+    background-color: var(--color-white);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===================================
+   HEADER STYLES
+   ================================== */
+.header {
+    background: var(--color-blue);
+    color: var(--color-white);
+    padding: 2rem 0;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+/* ===================================
+   MAIN CONTENT LAYOUT
+   ================================== */
+.main-content {
+    padding: 2rem 0;
+    min-height: calc(100vh - 200px);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--color-blue);
+    margin-bottom: 2rem;
+    font-weight: 600;
+}
+
+/* ===================================
+   FILTERS SECTION
+   ================================== */
+.filters-section {
+    background: var(--color-white);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 4px 6px rgba(0, 24, 164, 0.08);
+    border: 1.5px solid var(--color-blue);
+}
+
+.filter-group {
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    min-width: 180px;
+}
+/* Dropdown filters row for side-by-side layout */
+.dropdown-filters-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* Style dropdowns */
+select {
+    padding: 0.6rem 1rem;
+    border-radius: 25px;
+    border: 2px solid var(--color-blue);
+    background: var(--color-white);
+    font-size: 1rem;
+    color: var(--color-blue);
+    margin-top: 0.5rem;
+    transition: border-color 0.3s, color 0.3s, background 0.3s;
+    outline: none;
+    font-weight: 500;
+}
+select:focus {
+    border-color: var(--color-pink);
+    background: var(--color-light-pink);
+    color: var(--color-pink);
+}
+
+/* Sort group spacing */
+.sort-group {
+    margin-bottom: 2rem;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.filter-title {
+    font-size: 1.1rem;
+    color: var(--color-blue);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border: none;
+    padding-bottom: 0;
+}
+
+.filter-options {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(120px, 1fr));
+    gap: 0.4rem;
+    justify-items: stretch;
+}
+
+.filter-option {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 0.5rem 1.2rem;
+    border: 2px solid var(--color-blue);
+    border-radius: 25px;
+    background: var(--color-white);
+    color: var(--color-blue);
+    font-weight: 500;
+    font-size: 1rem;
+    transition: all 0.2s;
+    min-width: 120px;
+    justify-content: center;
+    box-shadow: none;
+}
+
+.filter-option:hover {
+    border: 2px solid var(--color-pink);
+    color: var(--color-pink);
+    background: var(--color-light-pink);
+}
+
+.filter-option input[type="radio"] {
+    margin-right: 0.5rem;
+    accent-color: #667eea;
+}
+
+/* Remove default checked styles for sort buttons, handled by .selected class */
+/* === END SORT BY BUTTONS === */
+
+.filter-label {
+    font-size: 1rem;
+    font-family: inherit;
+    transition: color 0.2s;
+}
+
+/* ===================================
+   ACTION BUTTONS
+   ================================== */
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 0.75rem 2rem;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    min-width: 160px;
+}
+
+/* Special styling for main action buttons */
+.btn-primary,
+.btn-secondary {
+    background: var(--color-pink);
+    color: var(--color-white);
+    box-shadow: 0 4px 15px rgba(255, 101, 137, 0.10);
+    border: none;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.btn-primary:hover,
+.btn-secondary:hover {
+    background: var(--color-mint);
+    color: var(--color-blue);
+    box-shadow: 0 6px 20px rgba(204, 255, 226, 0.18);
+    transform: translateY(-2px);
+}
+.btn-primary:active,
+.btn-secondary:active,
+.btn-primary.selected,
+.btn-secondary.selected {
+    background: var(--color-blue);
+    color: var(--color-white);
+    box-shadow: 0 6px 20px rgba(0, 24, 164, 0.18);
+}
+
+/* ===================================
+   RECIPE DISPLAY SECTION
+   ================================== */
+.recipe-display-section {
+    text-align: center;
+}
+
+.recipe-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+/* Recipe Card Styles */
+.recipe-card {
+    background: var(--color-white);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 0 2px var(--color-blue);
+    max-width: 400px;
+    width: 100%;
+    transition: box-shadow 0.3s, transform 0.3s;
+    border: none;
+}
+
+.recipe-card:hover {
+    box-shadow: 0 8px 32px 0 var(--color-blue), 0 0 0 2.5px var(--color-pink);
+    transform: translateY(-5px) scale(1.02);
+}
+
+.recipe-image {
+    height: 250px;
+    background: var(--color-light-pink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.placeholder-image {
+    font-size: 4rem;
+    color: var(--color-blue);
+    opacity: 0.8;
+}
+
+/* Future-proof: Real recipe images */
+.recipe-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.recipe-content {
+    padding: 1.5rem;
+}
+
+.recipe-title {
+    font-size: 1.4rem;
+    color: var(--color-blue);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.recipe-description {
+    color: var(--color-pink);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.recipe-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--color-blue);
+    font-size: 0.9rem;
+}
+
+.recipe-time,
+.recipe-difficulty {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+/* ===================================
+   MESSAGE DISPLAY
+   ================================== */
+.message-display {
+    background: var(--color-mint);
+    border: 1.5px solid var(--color-blue);
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 1rem 0;
+    color: var(--color-blue);
+    font-weight: 500;
+}
+
+.message-display.success {
+    background: var(--color-mint);
+    border-color: var(--color-blue);
+    color: var(--color-blue);
+}
+
+.message-display.error {
+    background: var(--color-light-pink);
+    border-color: var(--color-pink);
+    color: var(--color-pink);
+}
+
+/* ===================================
+   FOOTER
+   ================================== */
+.footer {
+    background: var(--color-blue);
+    color: var(--color-white);
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-top: 3rem;
+}
+
+/* ===================================
+   RESPONSIVE DESIGN
+   Mobile First Approach
+   ================================== */
+
+/* Small screens (320px - 576px) */
+@media (max-width: 1200px) {
+    .dropdown-filters-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.2rem;
+    }
+}
+@media (max-width: 900px) {
+    .dropdown-filters-row {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    .filter-options {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.7rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .container {
+        padding: 0 15px;
+    }
+    .logo {
+        font-size: 2rem;
+    }
+    .filters-section {
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    .dropdown-filters-row {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    .filter-group {
+        min-width: unset;
+    }
+    select {
+        width: 100%;
+    }
+    .filter-options {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+    .filter-option {
+        min-width: 100px;
+        padding: 0.4rem 0.8rem;
+        font-size: 0.85rem;
+    }
+    .action-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    .btn {
+        width: 100%;
+        max-width: 250px;
+    }
+    .recipe-card {
+        max-width: 100%;
+    }
+    .recipe-image {
+        height: 200px;
+    }
+    .placeholder-image {
+        font-size: 3rem;
+    }
+}
+
+/* Medium screens (577px - 768px) */
+@media (min-width: 577px) and (max-width: 768px) {
+    .filter-options {
+        gap: 0.8rem;
+    }
+    
+    .filter-option {
+        min-width: 110px;
+    }
+    
+    .recipe-card {
+        max-width: 350px;
+    }
+}
+
+/* Large screens (769px - 992px) */
+@media (min-width: 769px) and (max-width: 992px) {
+    .filter-options {
+        gap: 1rem;
+    }
+    
+    .container {
+        max-width: 750px;
+    }
+}
+
+/* Extra large screens (993px - 1200px) */
+@media (min-width: 993px) and (max-width: 1200px) {
+    .container {
+        max-width: 970px;
+    }
+}
+
+/* XXL screens (1201px+) */
+@media (min-width: 1201px) {
+    .container {
+        max-width: 1200px;
+    }
+    
+    .filter-options {
+        gap: 1.2rem;
+    }
+    
+    .filters-section {
+        padding: 2.5rem;
+    }
+}
+
+/* Ultra-wide screens (1600px+) */
+@media (min-width: 1600px) {
+    .container {
+        max-width: 1400px;
+    }
+    
+    .main-content {
+        padding: 3rem 0;
+    }
+    
+    .filters-section {
+        padding: 3rem;
+    }
+    
+    .logo {
+        font-size: 3rem;
+    }
+    
+    .section-title {
+        font-size: 2.5rem;
+    }
+}
+
+
+
+/* Multiple recipe cards layout */
+.recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+/* Loading states */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    transform: translate(-50%, -50%);
+}
+
+@keyframes spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Empty state */
+.empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: #666;
+}
+
+.empty-state h3 {
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+/* Hidden class for dynamic showing/hiding */
+.hidden {
+    display: none;
+}
+
+/* Fade in animation for dynamic content */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

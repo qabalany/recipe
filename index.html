@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Library</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">🍳 Recipe Library</h1>
+            <p class="subtitle">Discover delicious recipes for every taste</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Filters Section -->
+            <section class="filters-section">
+                <h2 class="section-title">Find Your Perfect Recipe</h2>
+                <div class="dropdown-filters-row">
+                    <!-- Diet Dropdown -->
+                    <div class="filter-group">
+                        <label 
+                        class="filter-title" 
+                        for="diet-select">
+                        Dietary Preferences
+                        </label>
+                        <select id="diet-select" name="diet">
+                            <option value="">Any Diet</option>
+                            <option value="vegan">Vegan</option>
+                            <option value="vegetarian">Vegetarian</option>
+                            <option value="gluten-free">Gluten-free</option>
+                            <option value="dairy-free">Dairy-free</option>
+                        </select>
+                    </div>
+                    <!-- Cuisine Dropdown -->
+                    <div class="filter-group">
+                        <label class="filter-title" for="cuisine-select">Cuisine Type</label>
+                        <select id="cuisine-select" name="cuisine">
+                            <option value="">Any Cuisine</option>
+                            <option value="mediterranean">Mediterranean</option>
+                            <option value="middle-eastern">Middle Eastern</option>
+                            <option value="asian">Asian</option>
+                            <option value="italian">Italian</option>
+                            <option value="mexican">Mexican</option>
+                        </select>
+                    </div>
+                    <!-- Cooking Time Dropdown -->
+                    <div class="filter-group">
+                        <label class="filter-title" for="time-select">Cooking Time</label>
+                        <select id="time-select" name="time">
+                            <option value="">Any Time</option>
+                            <option value="under-15">Under 15 min</option>
+                            <option value="15-30">15-30 min</option>
+                            <option value="30-60">30-60 min</option>
+                            <option value="over-60">Over 60 min</option>
+                        </select>
+                    </div>
+                    <!-- Ingredients Dropdown -->
+                    <div class="filter-group">
+                        <label class="filter-title" for="ingredients-select">Number of Ingredients</label>
+                        <select id="ingredients-select" name="ingredients">
+                            <option value="">Any Amount</option>
+                            <option value="under-5">Under 5 ingredients</option>
+                            <option value="6-10">6-10 ingredients</option>
+                            <option value="11-15">11-15 ingredients</option>
+                            <option value="over-16">Over 16 ingredients</option>
+                        </select>
+                    </div>
+                </div>
+                <!-- Sorting Options (radio buttons) -->
+                <div class="filter-group sort-group">
+                    <h3 class="filter-title">Sort By</h3>
+                    <div class="filter-options">
+                        <label class="filter-option" data-sort="cooking-time">
+                            <input type="radio" name="sort" value="cooking-time">
+                            <span class="filter-label">Cooking Time</span>
+                        </label>
+                        <label class="filter-option" data-sort="popularity">
+                            <input type="radio" name="sort" value="popularity">
+                            <span class="filter-label">Popularity</span>
+                        </label>
+                        <label class="filter-option" data-sort="price">
+                            <input type="radio" name="sort" value="price">
+                            <span class="filter-label">Price per Serving</span>
+                        </label>
+                        <label class="filter-option" data-sort="ingredients-count">
+                            <input type="radio" name="sort" value="ingredients-count">
+                            <span class="filter-label">Number of Ingredients</span>
+                        </label>
+                    </div>
+                </div>
+                <!-- Order Direction Buttons (not grouped with sort radios) -->
+                <div class="order-direction-group">
+                    <button type="button" class="btn btn-order-direction" id="order-desc">Descending</button>
+                    <button type="button" class="btn btn-order-direction" id="order-asc">Ascending</button>
+                </div>
+                <!-- Divider between sort and actions -->
+                <hr style="margin: 2rem 0 1.5rem 0; border: none; border-top: 2px solid #CCFFE2;" />
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="find-recipe-btn">Find My Recipe</button>
+                    <button class="btn btn-secondary" id="clear-filters-btn">Clear All Filters</button>
+                </div>
+            </section>
+
+            <!-- Recipe Display Section -->
+            <section class="recipe-display-section">
+                <div class="recipe-container" id="recipe-container">
+                    <!-- Placeholder Recipe Card -->
+                    <div class="recipe-card placeholder-card">
+                        <div class="recipe-image">
+                            <div class="placeholder-image">🍽️</div>
+                        </div>
+                        <div class="recipe-content">
+                            <h3 class="recipe-title">Select your preferences above</h3>
+                            <p class="recipe-description">Choose your dietary preferences, cuisine type, cooking time, and sorting options to discover the perfect recipe for you!</p>
+                            <div class="recipe-meta">
+                                <span class="recipe-time">⏱️ Ready to cook</span>
+                                <span class="recipe-difficulty">👨‍🍳 Easy</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Message Display Area -->
+                <div class="message-display" id="message-display">
+                    <p>👋 Welcome! Use the filters above to find your perfect recipe.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Recipe Library. Built with ❤️ for food lovers.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
