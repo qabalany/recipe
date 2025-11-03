@@ -39,7 +39,7 @@ function updateSortSelectedClass() {
 // Week 7: API Configuration
 const API_CONFIG = {
     BASE_URL: 'https://api.spoonacular.com',
-    //API_KEY: '5607f37e52ff4b879d8f5006edbca556', // Add  Spoonacular API key here
+    API_KEY: '5607f37e52ff4b879d8f5006edbca556', // Add  Spoonacular API key here
     ENDPOINTS: {
         RANDOM: '/recipes/random'
     }
