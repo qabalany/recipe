@@ -7,11 +7,17 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <!-- Header Section -->
-    <header class="header">
+    <!-- Hero Banner Section -->
+    <header class="hero-banner parallax-hero">
         <div class="container">
-            <h1 class="logo">🍳 Recipe Library</h1>
-            <p class="subtitle">Discover delicious recipes for every taste</p>
+            <div class="hero-content">
+                <h1 class="hero-title">YumHum</h1>
+                <p class="hero-subtitle">Where every meal begins with a little “Yum” <br> and ends with a happy “Hum”</p>
+                <p class="hero-description">Quick weeknight bites or gourmet weekend feasts <br> you’ll find them all here</p>
+                <button class="hero-cta-btn" id="hero-cta-btn">
+                    Start Cooking Now
+                </button>
+            </div>
         </div>
     </header>
 
@@ -21,55 +27,99 @@
             <!-- Filters Section -->
             <section class="filters-section">
                 <h2 class="section-title">Find Your Perfect Recipe</h2>
+                
+                <!-- Search Input -->
+                <div class="search-container">
+                    <div class="search-input-wrapper">
+                        <input type="text" id="recipe-search" class="search-input" placeholder="Search recipes or ingredients..." maxlength="100">
+                        <button type="button" id="search-btn" class="search-btn">
+                            <span class="search-icon">🔍</span>
+                        </button>
+                        <button type="button" id="clear-search-btn" class="clear-search-btn hidden">
+                            <span class="clear-icon">✕</span>
+                        </button>
+                    </div>
+                </div>
+                
                 <div class="dropdown-filters-row">
                     <!-- Diet Dropdown -->
                     <div class="filter-group">
-                        <label 
-                        class="filter-title" 
-                        for="diet-select">
-                        Dietary Preferences
-                        </label>
-                        <select id="diet-select" name="diet">
-                            <option value="">Any Diet</option>
-                            <option value="vegan">Vegan</option>
-                            <option value="vegetarian">Vegetarian</option>
-                            <option value="gluten-free">Gluten-free</option>
-                            <option value="dairy-free">Dairy-free</option>
-                        </select>
+                        <label class="filter-title">Dietary Preferences</label>
+                        <div class="custom-dropdown" data-name="diet" data-default="Any Diet">
+                            <div class="dropdown-trigger">
+                                <span class="dropdown-text">Any Diet</span>
+                                <svg class="dropdown-arrow" viewBox="0 0 24 24" width="20" height="20">
+                                    <path d="M7 10l5 5 5-5z" fill="currentColor"/>
+                                </svg>
+                            </div>
+                            <div class="dropdown-menu">
+                                <div class="dropdown-option" data-value="">Any Diet</div>
+                                <div class="dropdown-option" data-value="vegan">Vegan</div>
+                                <div class="dropdown-option" data-value="vegetarian">Vegetarian</div>
+                                <div class="dropdown-option" data-value="gluten-free">Gluten-free</div>
+                                <div class="dropdown-option" data-value="dairy-free">Dairy-free</div>
+                            </div>
+                        </div>
                     </div>
                     <!-- Cuisine Dropdown -->
                     <div class="filter-group">
-                        <label class="filter-title" for="cuisine-select">Cuisine Type</label>
-                        <select id="cuisine-select" name="cuisine">
-                            <option value="">Any Cuisine</option>
-                            <option value="mediterranean">Mediterranean</option>
-                            <option value="middle-eastern">Middle Eastern</option>
-                            <option value="asian">Asian</option>
-                            <option value="italian">Italian</option>
-                            <option value="mexican">Mexican</option>
-                        </select>
+                        <label class="filter-title">Cuisine Type</label>
+                        <div class="custom-dropdown" data-name="cuisine" data-default="Any Cuisine">
+                            <div class="dropdown-trigger">
+                                <span class="dropdown-text">Any Cuisine</span>
+                                <svg class="dropdown-arrow" viewBox="0 0 24 24" width="20" height="20">
+                                    <path d="M7 10l5 5 5-5z" fill="currentColor"/>
+                                </svg>
+                            </div>
+                            <div class="dropdown-menu">
+                                <div class="dropdown-option" data-value="">Any Cuisine</div>
+                                <div class="dropdown-option" data-value="Mediterranean">Mediterranean</div>
+                                <div class="dropdown-option" data-value="Middle Eastern">Middle Eastern</div>
+                                <div class="dropdown-option" data-value="Asian">Asian</div>
+                                <div class="dropdown-option" data-value="Italian">Italian</div>
+                                <div class="dropdown-option" data-value="Mexican">Mexican</div>
+                                <div class="dropdown-option" data-value="European">European</div>
+                                <div class="dropdown-option" data-value="American">American</div>
+                            </div>
+                        </div>
                     </div>
                     <!-- Cooking Time Dropdown -->
                     <div class="filter-group">
-                        <label class="filter-title" for="time-select">Cooking Time</label>
-                        <select id="time-select" name="time">
-                            <option value="">Any Time</option>
-                            <option value="under-15">Under 15 min</option>
-                            <option value="15-30">15-30 min</option>
-                            <option value="30-60">30-60 min</option>
-                            <option value="over-60">Over 60 min</option>
-                        </select>
+                        <label class="filter-title">Cooking Time</label>
+                        <div class="custom-dropdown" data-name="time" data-default="Any Time">
+                            <div class="dropdown-trigger">
+                                <span class="dropdown-text">Any Time</span>
+                                <svg class="dropdown-arrow" viewBox="0 0 24 24" width="20" height="20">
+                                    <path d="M7 10l5 5 5-5z" fill="currentColor"/>
+                                </svg>
+                            </div>
+                            <div class="dropdown-menu">
+                                <div class="dropdown-option" data-value="">Any Time</div>
+                                <div class="dropdown-option" data-value="under-15">Under 15 min</div>
+                                <div class="dropdown-option" data-value="15-30">15-30 min</div>
+                                <div class="dropdown-option" data-value="30-60">30-60 min</div>
+                                <div class="dropdown-option" data-value="over-60">Over 60 min</div>
+                            </div>
+                        </div>
                     </div>
                     <!-- Ingredients Dropdown -->
                     <div class="filter-group">
-                        <label class="filter-title" for="ingredients-select">Number of Ingredients</label>
-                        <select id="ingredients-select" name="ingredients">
-                            <option value="">Any Amount</option>
-                            <option value="under-5">Under 5 ingredients</option>
-                            <option value="6-10">6-10 ingredients</option>
-                            <option value="11-15">11-15 ingredients</option>
-                            <option value="over-16">Over 16 ingredients</option>
-                        </select>
+                        <label class="filter-title">Number of Ingredients</label>
+                        <div class="custom-dropdown" data-name="ingredients" data-default="Any Amount">
+                            <div class="dropdown-trigger">
+                                <span class="dropdown-text">Any Amount</span>
+                                <svg class="dropdown-arrow" viewBox="0 0 24 24" width="20" height="20">
+                                    <path d="M7 10l5 5 5-5z" fill="currentColor"/>
+                                </svg>
+                            </div>
+                            <div class="dropdown-menu">
+                                <div class="dropdown-option" data-value="">Any Amount</div>
+                                <div class="dropdown-option" data-value="under-5">Under 5 ingredients</div>
+                                <div class="dropdown-option" data-value="6-10">6-10 ingredients</div>
+                                <div class="dropdown-option" data-value="11-15">11-15 ingredients</div>
+                                <div class="dropdown-option" data-value="over-16">Over 16 ingredients</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <!-- Sorting Options (radio buttons) -->
@@ -103,8 +153,22 @@
                 <hr style="margin: 2rem 0 1.5rem 0; border: none; border-top: 2px solid #CCFFE2;" />
                 <!-- Action Buttons -->
                 <div class="action-buttons">
-                    <button class="btn btn-primary" id="find-recipe-btn">Find My Recipe</button>
-                    <button class="btn btn-secondary" id="clear-filters-btn">Clear All Filters</button>
+                    <button class="btn btn-secondary" id="clear-filters-btn">
+                        <span class="btn-icon clear-icon broom-icon">🧹</span>
+                        Clear All Filters
+                    </button>
+                    <button class="btn btn-primary" id="random-recipe-btn">
+                        <span class="btn-icon dice-icon">🎲</span>
+                        Random Recipe
+                    </button>
+                    <button class="btn btn-secondary" id="refresh-recipes-btn">
+                        <span class="btn-icon refresh-icon">🔄</span>
+                        Fresh Recipes
+                    </button>
+                    <button class="btn btn-primary" id="favorites-btn">
+                        <span class="btn-icon heart-icon">❤️</span>
+                        My Favorites
+                    </button>
                 </div>
             </section>
 

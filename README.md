@@ -1,6 +1,6 @@
 # Recipe Library 🍳
 
-**Live Site:** [recipe.fartist.xyz]
+**Live Site:** [recipe.fartist.live]
 
 Recipe Library is a progressive web application built over 3 weeks as part of the _Frontend Development with JavaScript_ course. This project demonstrates the journey from basic JavaScript functions to a fully functional recipe discovery app with API integration and TypeScript.
 
@@ -15,7 +15,7 @@ This project spans **Weeks 5-7** of the course, with each week building upon the
 | Week | Focus                    | Status      | Features Added                                       |
 | ---- | ------------------------ | ----------- | ---------------------------------------------------- |
 | 5    | Functions & Conditionals | ✅ Complete | Filter system, recipe suggestions, responsive design |
-| 6    | Arrays & Objects         | 🔄 Next     | Dynamic recipe arrays, multiple displays             |
+| 6    | Arrays & Objects         | ✅ Complete | Dynamic recipe arrays, grid display, multi-filter, sorting, random recipe, real images |
 | 7    | API Integration          | ⏳ Planned  | Real recipe data, search, caching                    |
 
 ---
@@ -32,11 +32,16 @@ This project spans **Weeks 5-7** of the course, with each week building upon the
 
 ## 📅 Week 6: Arrays & Objects
 
+### Week 6 Features (Now Live)
+
 - **Recipe arrays** for storing multiple recipes
-- **Dynamic recipe card generation** using array data
-- **Filtering and sorting** of recipes based on user selections
-- **Random Recipe feature** for variety
-- **Enhanced UI** to display multiple recipes at once
+- **Dynamic grid display** of all recipes on page load
+- **Multi-filter system:** Combine diet, cuisine, time, and ingredient filters
+- **Sorting:** Sort recipes by cooking time, popularity, price, or ingredient count
+- **Random Recipe button:** Instantly show a random recipe
+- **Real food images:** Each recipe card displays a real Unsplash photo
+- **Responsive grid UI:** Modern, mobile-friendly layout
+- **Empty state handling:** Friendly message when no recipes match filters
 
 ---
 
